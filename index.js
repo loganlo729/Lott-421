@@ -8,6 +8,12 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(bodyParser.json());
 
+// Log requests
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next();
+});
+
 // Routes
 const customerRoutes = require('./routes/customerRoutes');
 const orderRoutes = require('./routes/orderRoutes');
@@ -28,3 +34,4 @@ mongoose.connection.once('open', () => {
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
