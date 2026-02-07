@@ -8,22 +8,23 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(bodyParser.json());
 
+// Routes
+const customerRoutes = require('./routes/customerRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+app.use('/customers', customerRoutes);
+app.use('/orders', orderRoutes);
+
 // MongoDB Connection
-mongoose.connect('mongodb://localhost/mydatabase', {
+mongoose.connect('mongodb://localhost/lott_421', {
   useNewUrlParser: true,
   useUnifiedTopology: true
 });
-const db = mongoose.connection;
-db.on('error', console.error.bind(console, 'MongoDB connection error:'));
-db.once('open', () => {
+
+mongoose.connection.once('open', () => {
   console.log('Connected to MongoDB');
 });
 
-// Routes
-const itemsRouter = require('./routes/items');
-app.use('/items', itemsRouter);
-
-// Start the server
+// Start server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
