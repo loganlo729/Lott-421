@@ -3,7 +3,7 @@ const bodyParser = require('body-parser');
 const mongoose = require('mongoose');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJSDoc = require('swagger-jsdoc');
-
+require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -53,10 +53,13 @@ app.use('/customers', customerRoutes);
 app.use('/orders', orderRoutes);
 
 // MongoDB Connection
-mongoose.connect('mongodb://localhost/lott_421', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-});
+mongoose.connect(process.env.MONGO_URI, {
+    dbName: 'Lott421',
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+})
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err));
 
 mongoose.connection.once('open', () => {
   console.log('Connected to MongoDB');
